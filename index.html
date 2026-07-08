@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Animation Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #e8f5e9;
+            --main-green: #2e7d32;
+            --light-green: #a5d6a7;
+            --text-dark: #1b5e20;
+            --glass-bg: rgba(255, 255, 255, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- BACKGROUND ANIMATION (วงกลมขยับได้) --- */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--light-green), #81c784);
+            filter: blur(10px);
+            z-index: 0;
+            animation: moveAround 12s ease-in-out infinite;
+        }
+        .circle-1 { width: 300px; height: 300px; top: -5%; left: 10%; }
+        .circle-2 { width: 400px; height: 400px; bottom: -10%; right: 5%; animation-delay: -3s; }
+        .circle-3 { width: 180px; height: 180px; top: 50%; left: -5%; animation-delay: -6s; }
+
+        @keyframes moveAround {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .container {
+            position: relative;
+            z-index: 10;
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 25px;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h2 {
+            font-size: 28px;
+            color: var(--main-green);
+            font-weight: 600;
+        }
+
+        /* --- INPUT FIELDS --- */
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(46, 125, 50, 0.2);
+            border-radius: 15px;
+            color: var(--text-dark);
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .input-group input:focus {
+            border-color: var(--main-green);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.15);
+        }
+
+        /* --- BUTTON --- */
+        button {
+            width: 100%;
+            padding: 14px;
+            background: var(--main-green);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.2);
+        }
+        button:hover {
+            background: #1b5e20;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+        }
+
+        /* --- WELCOME PAGE --- */
+        #welcome-page {
+            display: none;
+            text-align: center;
+        }
+        .welcome-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            animation: wave 1.5s infinite;
+            display: inline-block;
+        }
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(15deg); }
+        }
+        .student-name {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--main-green);
+            margin: 10px 0;
+        }
+        .student-info {
+            font-size: 16px;
+            color: #43a047;
+            margin-bottom: 30px;
+        }
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.6);
+            color: var(--main-green);
+            border: 1px solid var(--main-green);
+        }
+        .logout-btn:hover {
+            background: #e8f5e9;
+            color: #1b5e20;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="circle circle-3"></div>
+
+    <div class="container" id="login-page">
+        <div class="header">
+            <h2>Sign In</h2>
+        </div>
+        <form id="loginForm">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="username" required autocomplete="off" placeholder="กรอกชื่อผู้ใช้">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" required placeholder="กรอกรหัสผ่าน">
+            </div>
+            <button type="submit">เข้าสู่ระบบ</button>
+        </form>
+    </div>
+
+    <div class="container" id="welcome-page">
+        <div class="welcome-icon">🌿</div>
+        <div class="header">
+            <h2>สวัสดี</h2>
+        </div>
+        <div class="student-name">สิรดา คล่องเชิงสาร</div>
+        <div class="student-info">ชั้น ม.606 เลขที่ 26</div>
+        <button type="button" class="logout-btn" onclick="logout()">ออกจากระบบ</button>
+    </div>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function(e) {
+            e.preventDefault(); // ป้องกันการรีเฟรชหน้าจอ
+
+            // ดึงค่าจากช่อง Input
+            const user = document.getElementById("username").value;
+            const pass = document.getElementById("password").value;
+
+            // ตรวจสอบเงื่อนไข Username และ Password
+            if (user === "admin" && pass === "123456") {
+                // เอฟเฟกต์เปลี่ยนหน้าแบบสมูท
+                document.getElementById("login-page").style.display = "none";
+                document.getElementById("welcome-page").style.display = "block";
+            } else {
+                alert("Username หรือ Password ไม่ถูกต้อง!");
+                document.getElementById("password").value = ""; // ล้างช่องรหัสผ่าน
+            }
+        });
+
+        // ฟังก์ชันออกจากระบบกลับมาหน้าแรก
+        function logout() {
+            document.getElementById("loginForm").reset(); // ล้างฟอร์มทั้งหมด
+            document.getElementById("welcome-page").style.display = "none";
+            document.getElementById("login-page").style.display = "block";
+        }
+    </script>
+</body>
+</html>
